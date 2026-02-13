@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About | Chatcruit AI Interview Platform</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ---------- GLOBAL ---------- */
+:root {
+  --purple-dark: #6d28d9;
+  --purple-primary: #8b5cf6;
+  --purple-light: #a78bfa;
+  --purple-lighter: #c4b5fd;
+  --purple-bg: #f5f3ff;
+  --purple-gradient: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #f6f9ff;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(107, 70, 229, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  background: var(--purple-gradient);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #4f46e5;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #4b5563;
+  transition: all 0.3s;
+  padding: 8px 0;
+  position: relative;
+}
+
+nav ul li a:hover {
+  color: var(--purple-primary);
+}
+
+nav ul li a.active {
+  color: var(--purple-primary);
+}
+
+nav ul li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--purple-gradient);
+}
+
+.nav-cta {
+  background: var(--purple-gradient);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  margin-left: 10px;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.nav-cta:hover {
+  background: var(--purple-dark);
+}
+
+/* ---------- ABOUT HERO ---------- */
+.about-hero {
+  padding: 100px 60px;
+  background: var(--purple-gradient);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.about-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* ---------- DEVELOPER SECTION ---------- */
+.developer {
+  padding: 100px 60px;
+  background: white;
+  text-align: center;
+}
+
+.developer-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.developer-avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  background: var(--purple-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: white;
+  box-shadow: 0 15px 35px rgba(139, 92, 246, 0.3);
+}
+
+.developer h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: var(--purple-dark);
+}
+
+.developer .role {
+  font-size: 1.3rem;
+  color: var(--purple-primary);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.developer p {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+/* ---------- PROJECT DETAILS ---------- */
+.project-details {
+  padding: 100px 60px;
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+}
+
+.project-details h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--purple-dark);
+}
+
+.project-details-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #6b7280;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.detail-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s;
+  border-top: 5px solid var(--purple-primary);
+}
+
+.detail-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+}
+
+.detail-icon {
+  width: 70px;
+  height: 70px;
+  background: var(--purple-gradient);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  font-size: 2rem;
+  color: white;
+}
+
+.detail-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: var(--purple-dark);
+}
+
+.detail-card p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+/* ---------- TECHNOLOGIES ---------- */
+.technologies {
+  padding: 100px 60px;
+  background: white;
+}
+
+.technologies h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: var(--purple-dark);
+}
+
+.technologies-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #6b7280;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 30px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.tech-item {
+  background: var(--purple-bg);
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s;
+}
+
+.tech-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(139, 92, 246, 0.15);
+}
+
+.tech-icon {
+  font-size: 2.5rem;
+  color: var(--purple-primary);
+  margin-bottom: 15px;
+}
+
+.tech-item h3 {
+  font-size: 1.1rem;
+  color: var(--purple-dark);
+}
+
+/* ---------- CTA ---------- */
+.about-cta {
+  padding: 100px 60px;
+  background: var(--purple-gradient);
+  color: white;
+  text-align: center;
+}
+
+.about-cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.about-cta p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: white;
+  color: var(--purple-primary);
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  background: #f0f0f0;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #1f2937;
+  color: white;
+  padding: 60px 60px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #374151;
+  color: white;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  background: var(--purple-primary);
+  transform: translateY(-3px);
+}
+
+.copyright {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .about-hero h1 {
+    font-size: 2.5rem;
+  }
+  
+  .developer h2,
+  .project-details h2,
+  .technologies h2,
+  .about-cta h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .about-hero,
+  .developer,
+  .project-details,
+  .technologies,
+  .about-cta {
+    padding: 60px 20px;
+  }
+  
+  .about-hero h1 {
+    font-size: 2rem;
+  }
+  
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <i class="fas fa-robot"></i>
+    </div>
+    <div class="logo-text">Chatcruit</div>
+  </a>
+  
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="http://localhost:8501" class="nav-cta">Launch App</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+  <div class="about-hero-content">
+    <h1>About Chatcruit</h1>
+    <p>An AI-powered interview practice platform developed as an individual project by Sathya Sri</p>
+  </div>
+</section>
+
+<!-- DEVELOPER SECTION -->
+<section class="developer">
+  <div class="developer-container">
+    <div class="developer-avatar">
+      <i class="fas fa-user-graduate"></i>
+    </div>
+    <h2>Sathya Sri</h2>
+    <div class="role">Developer & Creator of Chatcruit</div>
+    <p>
+      Chatcruit is an individual project developed to revolutionize interview preparation through AI technology. 
+      As a passionate developer interested in AI applications for education and career development, 
+      I created this platform to help job seekers practice interviews in a realistic, feedback-rich environment.
+    </p>
+    <p>
+      The project combines expertise in web development, AI integration, and user experience design 
+      to create an accessible tool for interview preparation.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECT DETAILS -->
+<section class="project-details">
+  <div class="container">
+    <h2>Project Overview</h2>
+    <p class="project-details-subtitle">Key features and objectives of the Chatcruit platform</p>
+    
+    <div class="details-grid">
+      <div class="detail-card">
+        <div class="detail-icon">
+          <i class="fas fa-brain"></i>
+        </div>
+        <h3>AI-Powered Interviews</h3>
+        <p>Intelligent interview simulations with contextual follow-up questions and adaptive responses.</p>
+      </div>
+      
+      <div class="detail-card">
+        <div class="detail-icon">
+          <i class="fas fa-chart-bar"></i>
+        </div>
+        <h3>Instant Feedback</h3>
+        <p>Comprehensive performance analysis with actionable improvement suggestions after each session.</p>
+      </div>
+      
+      <div class="detail-card">
+        <div class="detail-icon">
+          <i class="fas fa-database"></i>
+        </div>
+        <h3>Hybrid System</h3>
+        <p>Combines AI models with database backup for reliable performance even without internet access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section class="technologies">
+  <div class="container">
+    <h2>Technologies Used</h2>
+    <p class="technologies-subtitle">Built with modern technologies for optimal performance and user experience</p>
+    
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fab fa-html5"></i>
+        </div>
+        <h3>HTML5</h3>
+      </div>
+      
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fab fa-css3-alt"></i>
+        </div>
+        <h3>CSS3</h3>
+      </div>
+      
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fab fa-js"></i>
+        </div>
+        <h3>JavaScript</h3>
+      </div>
+      
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fab fa-python"></i>
+        </div>
+        <h3>Python</h3>
+      </div>
+      
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fas fa-database"></i>
+        </div>
+        <h3>Database</h3>
+      </div>
+      
+      <div class="tech-item">
+        <div class="tech-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3>AI/ML</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="about-cta">
+  <div class="container">
+    <h2>Experience AI-Powered Interview Practice</h2>
+    <p>Try Chatcruit today and transform your interview preparation journey with intelligent simulations and personalized feedback.</p>
+    <a href="http://localhost:8501" class="btn">
+      <i class="fas fa-rocket"></i>
+      Launch Chatcruit App
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  
+
+  <div class="copyright">
+    © 2025 Chatcruit • Developed by Sathya Sri • All rights reserved
+  </div>
+</footer>
+
+</body>
+</html>

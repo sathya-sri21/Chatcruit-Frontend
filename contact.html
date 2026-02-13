@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact | Chatcruit</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ---------- GLOBAL ---------- */
+:root {
+  --purple-dark: #6d28d9;
+  --purple-primary: #8b5cf6;
+  --purple-gradient: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f6f9ff;
+  color: #1f2937;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  background: var(--purple-gradient);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4f46e5;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #374151;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #4f46e5;
+}
+
+nav ul li a.active {
+  color: #4f46e5;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 200px);
+}
+
+.contact-box {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(107, 70, 229, 0.1);
+}
+
+.contact-box h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #4f46e5;
+  font-size: 2rem;
+}
+
+.contact-box p {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+.contact-box input,
+.contact-box textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 2px solid #e5e7eb;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s;
+}
+
+.contact-box input:focus,
+.contact-box textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.contact-box textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.contact-box button {
+  width: 100%;
+  padding: 16px;
+  background: var(--purple-gradient);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.contact-box button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #eef2ff;
+  color: #555;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .contact-box {
+    padding: 30px 20px;
+    margin: 0 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <i class="fas fa-robot"></i>
+    </div>
+    <div class="logo-text">Chatcruit</div>
+  </a>
+  
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="http://localhost:8501">App</a></li>
+  </ul>
+</nav>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="contact-box">
+    <h2>Contact Us</h2>
+    <p>Have questions? We'd love to hear from you.</p>
+
+    <input type="text" placeholder="Your Name" id="name">
+    <input type="email" placeholder="Your Email" id="email">
+    <textarea rows="4" placeholder="Your Message" id="message"></textarea>
+
+    <button onclick="sendMessage()">Send Message</button>
+  </div>
+</section>
+
+<footer>
+  © 2025 Chatcruit • AI Interview Practice Platform • Developed by Sathya Sri
+</footer>
+
+<script>
+function sendMessage() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+  
+  if (!name || !email || !message) {
+    alert('Please fill in all fields before sending.');
+    return;
+  }
+  
+  // In a real application, this would send data to a server
+  // For demonstration, we'll show a success message
+  const button = document.querySelector('.contact-box button');
+  const originalText = button.textContent;
+  
+  button.textContent = 'Sending...';
+  button.disabled = true;
+  
+  setTimeout(() => {
+    alert(`Thank you, ${name}! Your message has been sent. We'll respond to ${email} soon.`);
+    
+    // Clear form
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('message').value = '';
+    
+    // Reset button
+    button.textContent = originalText;
+    button.disabled = false;
+  }, 1500);
+}
+</script>
+
+</body>
+</html>

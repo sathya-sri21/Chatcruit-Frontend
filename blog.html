@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blog | Chatcruit AI Interview Insights</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ---------- GLOBAL ---------- */
+:root {
+  --purple-dark: #6d28d9;
+  --purple-primary: #8b5cf6;
+  --purple-light: #a78bfa;
+  --purple-lighter: #c4b5fd;
+  --purple-bg: #f5f3ff;
+  --purple-gradient: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--purple-bg);
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(107, 70, 229, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  background: var(--purple-gradient);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.3rem;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #7c3aed, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #4b5563;
+  transition: all 0.3s;
+  padding: 8px 0;
+  position: relative;
+}
+
+nav ul li a:hover {
+  color: var(--purple-primary);
+}
+
+nav ul li a.active {
+  color: var(--purple-primary);
+}
+
+nav ul li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--purple-gradient);
+}
+
+.nav-cta {
+  background: var(--purple-gradient);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 8px;
+  margin-left: 10px;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.nav-cta:hover {
+  background: var(--purple-dark);
+}
+
+/* ---------- BLOG HERO ---------- */
+.blog-hero {
+  padding: 100px 60px;
+  background: var(--purple-gradient);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;
+  opacity: 0.1;
+}
+
+.blog-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blog-hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.blog-hero p {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* ---------- CATEGORIES ---------- */
+.categories {
+  padding: 40px 60px;
+  background: white;
+}
+
+.categories-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.category-btn {
+  padding: 12px 24px;
+  background: var(--purple-bg);
+  color: var(--purple-dark);
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.category-btn:hover {
+  background: var(--purple-gradient);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.category-btn.active {
+  background: var(--purple-gradient);
+  color: white;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* ---------- BLOG GRID ---------- */
+.blog-grid-section {
+  padding: 80px 60px;
+  background: var(--purple-bg);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.blog-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.1);
+  transition: all 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+}
+
+.blog-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.blog-card:hover .blog-image img {
+  transform: scale(1.05);
+}
+
+.blog-content {
+  padding: 30px;
+}
+
+.blog-category {
+  display: inline-block;
+  background: var(--purple-gradient);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.blog-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  color: var(--purple-dark);
+}
+
+.blog-content p {
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.blog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.blog-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--purple-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1rem;
+}
+
+.read-time {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.read-btn {
+  background: var(--purple-gradient);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.read-btn:hover {
+  background: var(--purple-dark);
+  transform: translateY(-2px);
+}
+
+/* ---------- FEATURED POST ---------- */
+.featured-post {
+  padding: 80px 60px;
+  background: white;
+}
+
+.featured-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  background: var(--purple-bg);
+  border-radius: 30px;
+  padding: 50px;
+  box-shadow: 0 20px 40px rgba(139, 92, 246, 0.1);
+}
+
+.featured-image {
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.featured-image img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.featured-text {
+  flex: 1;
+}
+
+.featured-text .blog-category {
+  margin-bottom: 20px;
+}
+
+.featured-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  color: var(--purple-dark);
+}
+
+.featured-text p {
+  color: #6b7280;
+  margin-bottom: 30px;
+}
+
+/* ---------- NEWSLETTER ---------- */
+.newsletter {
+  padding: 80px 60px;
+  background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+  color: white;
+  text-align: center;
+  border-radius: 30px;
+  margin: 0 60px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover;
+  opacity: 0.1;
+}
+
+.newsletter-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.newsletter h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.newsletter p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.newsletter-form button {
+  background: white;
+  color: var(--purple-primary);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.newsletter-form button:hover {
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+/* ---------- PAGINATION ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.page-btn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  color: var(--purple-dark);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.page-btn:hover {
+  background: var(--purple-gradient);
+  color: white;
+}
+
+.page-btn.active {
+  background: var(--purple-gradient);
+  color: white;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: #1f2937;
+  color: white;
+  padding: 60px 60px 20px;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #d1d5db;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #374151;
+  color: white;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  background: var(--purple-primary);
+  transform: translateY(-3px);
+}
+
+.copyright {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1024px) {
+  .featured-content {
+    flex-direction: column;
+  }
+  
+  .blog-hero h1 {
+    font-size: 2.8rem;
+  }
+  
+  .featured-text h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  
+  .blog-hero,
+  .categories,
+  .blog-grid-section,
+  .featured-post,
+  .newsletter {
+    padding: 60px 20px;
+  }
+  
+  .newsletter {
+    margin: 0 20px 60px;
+  }
+  
+  .newsletter-form {
+    flex-direction: column;
+  }
+  
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .blog-hero h1 {
+    font-size: 2.2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">
+    <div class="logo-icon">
+      <i class="fas fa-robot"></i>
+    </div>
+    <div class="logo-text">Chatcruit</div>
+  </a>
+  
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html" class="active">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="http://localhost:8501" class="nav-cta">Launch App</a></li>
+  </ul>
+</nav>
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+  <div class="blog-hero-content">
+    <h1>AI Interview Insights</h1>
+    <p>Expert tips, industry trends, and practical advice for mastering interviews in the AI era.</p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="container">
+    <div class="categories-container">
+      <button class="category-btn active">All Articles</button>
+      <button class="category-btn">HR Interviews</button>
+      <button class="category-btn">Technical Interviews</button>
+      <button class="category-btn">Resume Tips</button>
+      <button class="category-btn">AI & Hiring</button>
+      <button class="category-btn">Success Stories</button>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG GRID -->
+<section class="blog-grid-section">
+  <div class="container">
+    <div class="blog-grid">
+      <!-- Blog Post 1 -->
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+               alt="HR Interview Tips">
+        </div>
+        <div class="blog-content">
+          <span class="blog-category">HR Interviews</span>
+          <h3>How to Ace Behavioral Interview Questions</h3>
+          <p>Learn the STAR method and other techniques to answer behavioral questions confidently and effectively.</p>
+          <div class="blog-meta">
+            <div class="blog-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div>
+                <div class="author-name">Alex Chen</div>
+                <div class="read-time">5 min read</div>
+              </div>
+            </div>
+            <a href="#" class="read-btn">Read More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Blog Post 2 -->
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+               alt="Technical Interview">
+        </div>
+        <div class="blog-content">
+          <span class="blog-category">Technical Interviews</span>
+          <h3>Top 10 Coding Interview Questions Explained</h3>
+          <p>Master the most common coding questions with detailed explanations and optimal solutions.</p>
+          <div class="blog-meta">
+            <div class="blog-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div>
+                <div class="author-name">Sarah Johnson</div>
+                <div class="read-time">8 min read</div>
+              </div>
+            </div>
+            <a href="#" class="read-btn">Read More</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Blog Post 3 -->
+      <article class="blog-card">
+        <div class="blog-image">
+          <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+               alt="Resume Writing">
+        </div>
+        <div class="blog-content">
+          <span class="blog-category">Resume Tips</span>
+          <h3>Optimize Your Resume for ATS Systems</h3>
+          <p>Learn how to format your resume to pass through Applicant Tracking Systems and reach human reviewers.</p>
+          <div class="blog-meta">
+            <div class="blog-author">
+              <div class="author-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div>
+                <div class="author-name">Michael Rodriguez</div>
+                <div class="read-time">6 min read</div>
+              </div>
+            </div>
+            <a href="#" class="read-btn">Read More</a>
+          </div>
+        </div>
+      </article>
+
+
+    
+  </div>
+</section>
+
+<!-- FEATURED POST -->
+<section class="featured-post">
+  <div class="container">
+    <div class="featured-content">
+      <div class="featured-image">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+             alt="Featured Post">
+      </div>
+      <div class="featured-text">
+        <span class="blog-category">Featured Article</span>
+        <h2>The Future of Interviews: AI vs Human Recruiters</h2>
+        <p>As AI technology advances, how will it change the traditional interview process? We explore the balance between AI efficiency and human judgment in modern hiring.</p>
+        <a href="#" class="read-btn">Read Full Article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-content">
+    <h2>Stay Updated</h2>
+    <p>Subscribe to our newsletter for the latest interview tips, AI hiring trends, and Chatcruit updates.</p>
+    <form class="newsletter-form">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  
+  <div class="copyright">
+    © 2025 Chatcruit • AI-Powered Interview Preparation • All rights reserved
+  </div>
+</footer>
+
+<script>
+// Category filtering
+document.querySelectorAll('.category-btn').forEach(button => {
+  button.addEventListener('click', function() {
+    document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Newsletter form submission
+document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const email = this.querySelector('input[type="email"]').value;
+  alert(`Thank you for subscribing with ${email}! You'll receive our next newsletter.`);
+  this.reset();
+});
+</script>
+
+</body>
+</html>
